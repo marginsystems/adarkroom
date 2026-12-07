@@ -3,6 +3,7 @@ set -e
 rm -rf owa
 mkdir owa
 cp -R css script lib img audio favicon.ico LICENSE.md owa/
+rm -f owa/script/events/marketing.js
 mkdir owa/lang
 cp lang/langs.js lang/main.css owa/lang/
 for d in lang/*/; do

@@ -127,7 +127,7 @@ var Ship = {
 	},
 	
 	getMaxHull: function() {
-		return $SM.get('game.spaceShip.hull');
+		return $SM.get('game.spaceShip.hull', true);
 	},
 	
 	checkLiftOff: function() {

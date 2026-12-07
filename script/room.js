@@ -685,6 +685,7 @@ var Room = {
 		$SM.set('game.fire', Room.FireEnum.Burning);
 		AudioEngine.playSound(AudioLibrary.LIGHT_FIRE);
 		Room.onFireChange();
+		if (window.OWA_ARCADE) window.OWA_ARCADE.recordAction('fire');
 	},
 
 	stokeFire: function () {
@@ -702,6 +703,7 @@ var Room = {
 		}
 		AudioEngine.playSound(AudioLibrary.STOKE_FIRE);
 		Room.onFireChange();
+		if (window.OWA_ARCADE) window.OWA_ARCADE.recordAction('fire');
 	},
 
 	onFireChange: function () {

@@ -1,0 +1,178 @@
+/* Open Web Arcade — A Dark Room atmospheric & viewport polish */
+
+html, body {
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background-color: #ffffff;
+	transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Subtle firelight ambient veil behind the minimalist prose */
+#owaAmbient {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	opacity: 0;
+	transition: opacity 1.2s ease, background 1.2s ease;
+}
+
+#owaStage {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: calc(100% - 36px);
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	overflow: hidden;
+}
+
+div#wrapper {
+	margin: 0;
+	width: 700px;
+	padding: 20px 0 0 220px;
+	position: relative;
+	transform-origin: top center;
+	flex-shrink: 0;
+}
+
+/* Seamless fade for notifications without rectangular gradient seams over ambient glow */
+div#notifications {
+	-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 96%);
+	mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 96%);
+}
+
+div#notifyGradient {
+	background: transparent !important;
+	pointer-events: none;
+}
+
+/* Crisp subtle tactile feel on minimalist buttons */
+div.button {
+	transition: background-color 0.14s ease, border-color 0.2s ease, transform 0.08s ease;
+}
+
+div.button:not(.disabled):active {
+	transform: translateY(1px);
+}
+
+/* Native literary HUD readout in bottom-left */
+#owaHud {
+	position: fixed;
+	left: 14px;
+	bottom: 10px;
+	z-index: 10;
+	color: #666;
+	font-family: "Times New Roman", Times, serif;
+	font-size: 14px;
+	letter-spacing: 0.01em;
+	user-select: none;
+	-webkit-user-select: none;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+#owaScore {
+	transition: color 0.35s ease;
+}
+
+#owaScore.bump {
+	color: #111;
+	font-weight: bold;
+}
+
+#owaKeyHint {
+	color: #888;
+	font-style: italic;
+}
+
+.menu {
+	font-size: 15px;
+	right: 14px;
+	bottom: 10px;
+	white-space: nowrap;
+}
+
+.menu span {
+	margin-left: 16px;
+}
+
+/* Lights-off dark mode alignment + readable cooldown bar */
+body.owa-dark #owaHud {
+	color: #999;
+}
+
+body.owa-dark #owaScore.bump {
+	color: #fff;
+}
+
+body.owa-dark #owaKeyHint {
+	color: #777;
+}
+
+body.owa-dark .menu {
+	color: #999;
+}
+
+body.owa-dark div.button div.cooldown {
+	background-color: rgba(255, 255, 255, 0.14);
+}
+
+body.owa-dark div.button.disabled,
+body.owa-dark div.button.disabled:hover {
+	border-color: #555;
+	color: #888;
+}
+
+/* Ensure event modal & saveNotify remain crisp over ambient layer */
+div#saveNotify {
+	z-index: 15;
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+	#owaKeyHint {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	#owaStage {
+		height: calc(100% - 54px);
+	}
+	#owaHud {
+		bottom: 32px;
+		left: 10px;
+		font-size: 13px;
+	}
+	.menu {
+		left: 10px;
+		right: 10px;
+		bottom: 8px;
+		font-size: 12.5px;
+		display: flex;
+		flex-direction: row-reverse;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 4px 10px;
+	}
+	.menu span {
+		float: none;
+		margin-left: 0;
+	}
+	.menu .customSelect {
+		position: relative;
+		width: 60px;
+		height: 18px;
+	}
+	.customSelectOptions > ul {
+		width: 110px;
+		right: 0;
+		text-align: right;
+	}
+}

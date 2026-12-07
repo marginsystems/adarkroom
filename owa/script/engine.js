@@ -91,11 +91,6 @@
         window.location = 'browserWarning.html';
       }
 
-      // Check for mobile
-      if(Engine.isMobile()) {
-        window.location = 'mobileWarning.html';
-      }
-
       Engine.disableSelection();
 
       if(this.options.state != null) {
@@ -149,12 +144,6 @@
         .appendTo(menu);
 
       $('<span>')
-        .addClass('appStore menuBtn')
-        .text(_('get the app.'))
-        .click(Engine.getApp)
-        .appendTo(menu);
-
-      $('<span>')
         .addClass('lightsOff menuBtn')
         .text(_('lights off.'))
         .click(Engine.turnLightsOff)
@@ -170,12 +159,6 @@
         .addClass('menuBtn')
         .text(_('restart.'))
         .click(Engine.confirmDelete)
-        .appendTo(menu);
-
-      $('<span>')
-        .addClass('menuBtn')
-        .text(_('share.'))
-        .click(Engine.share)
         .appendTo(menu);
 
       $('<span>')
@@ -196,8 +179,12 @@
 
       $('<span>')
         .addClass('menuBtn')
-        .text(_('github.'))
-        .click(function() { window.open('https://github.com/doublespeakgames/adarkroom'); })
+        .text(_('credits.'))
+        .click(function() {
+          if (window.OWA_ARCADE) {
+            window.OWA_ARCADE.openCredits();
+          }
+        })
         .appendTo(menu);
 
       // Register keypress handlers
@@ -249,6 +236,10 @@
       
       Engine.saveLanguage();
       Engine.travelTo(Room);
+
+      if (window.OWA_ARCADE) {
+        window.OWA_ARCADE.init();
+      }
 
       setTimeout(notifyAboutSound, 3000);
 
@@ -539,16 +530,22 @@
       if (darkCss == null) {
         $('head').append('<link rel="stylesheet" href="css/dark.css" type="text/css" title="darkenLights" />');
         $('.lightsOff').text(_('lights on.'));
+        $('body').addClass('owa-dark');
         $SM.set('config.lightsOff', true, true);
       } else if (darkCss.disabled) {
         darkCss.disabled = false;
         $('.lightsOff').text(_('lights on.'));
+        $('body').addClass('owa-dark');
         $SM.set('config.lightsOff', true,true);
       } else {
         $("#darkenLights").attr("disabled", "disabled");
         darkCss.disabled = true;
         $('.lightsOff').text(_('lights off.'));
+        $('body').removeClass('owa-dark');
         $SM.set('config.lightsOff', false, true);
+      }
+      if (window.OWA_ARCADE && window.OWA_ARCADE._initialized) {
+        window.OWA_ARCADE._updateAmbient();
       }
     },
 
@@ -690,13 +687,17 @@
 
     keyDown: function(e) {
       e = e || window.event;
+      var code = e.which || e.keyCode;
+      if (window.OWA_ARCADE && window.OWA_ARCADE.handleKeyDown(e)) {
+        return false;
+      }
       if(!Engine.keyPressed && !Engine.keyLock) {
         Engine.pressed = true;
         if(Engine.activeModule.keyDown) {
           Engine.activeModule.keyDown(e);
         }
       }
-      return jQuery.inArray(e.keycode, [37,38,39,40]) < 0;
+      return jQuery.inArray(code, [32,37,38,39,40]) < 0;
     },
 
     keyUp: function(e) {

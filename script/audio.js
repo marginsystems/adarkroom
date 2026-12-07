@@ -204,11 +204,18 @@ var AudioEngine = {
     },
     loadAudioFile: function (src) {
         if (src.indexOf('http') === -1) {
-            var path = window.location.protocol + '//' + window.location.hostname + (window.location.port ?(':' + window.location.port) : '') + window.location.pathname;
-            if(path.endsWith('index.html')){
-                path = path.slice(0, - 10); 
+            try {
+                src = new URL(src, window.location.href).href;
+            } catch (e) {
+                var path = window.location.protocol + '//' + window.location.hostname + (window.location.port ?(':' + window.location.port) : '') + window.location.pathname;
+                if(path.endsWith('index.html')){
+                    path = path.slice(0, - 10);
+                }
+                if(!path.endsWith('/')){
+                    path = path + '/';
+                }
+                src = path + src;
             }
-            src = path + src;
         }
         if (AudioEngine.AUDIO_BUFFER_CACHE[src]) {
             return new Promise(function (resolve, reject) {
@@ -244,11 +251,13 @@ var AudioEngine = {
                         }, 20);
                     });
                 }
+            }).catch(function () {
+                return AudioEngine._getMissingAudioBuffer();
             });
         }
     },
     setBackgroundMusicVolume: function (volume, s) {
-        if (AudioEngine._master == null) return;  // master may not be ready yet
+        if (AudioEngine._master == null || !AudioEngine._currentBackgroundMusic) return;  // master may not be ready yet
         if (volume === undefined) {
             volume = 1.0;
         }

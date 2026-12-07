@@ -610,6 +610,7 @@ var Outside = {
 		var gatherAmt = $SM.get('game.buildings["cart"]', true) > 0 ? 50 : 10;
 		$SM.add('stores.wood', gatherAmt);
 		AudioEngine.playSound(AudioLibrary.GATHER_WOOD);
+		if (window.OWA_ARCADE) window.OWA_ARCADE.recordAction('gather');
 	},
 	
 	checkTraps: function() {
