@@ -297,7 +297,7 @@
 				Space.target = { x: e.clientX - box.left, y: e.clientY - box.top - LIFT };
 			};
 			panel.addEventListener('pointerdown', function(e) {
-				if (!OWA_PHONE.isOn() || Space.done) return;
+				if (thumb !== null || !OWA_PHONE.isOn() || Space.done) return;
 				thumb = e.pointerId;
 				if (panel.setPointerCapture) panel.setPointerCapture(thumb);
 				lead(e);
