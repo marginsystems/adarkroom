@@ -61,7 +61,6 @@ var Space = {
 		Space.down = 
 		Space.left = 
 		Space.right = false;
-		Space.lastMove = null; // the first tick of this flight moves at the set speed, not over the time since the last one
 		
 		Space.ship.css({
 			top: OWA_PHONE.height() / 2 + 'px',

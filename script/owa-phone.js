@@ -311,6 +311,7 @@
 			};
 			panel.addEventListener('pointerup', letGo);
 			panel.addEventListener('pointercancel', letGo);
+			panel.addEventListener('lostpointercapture', letGo);
 		}
 	};
 })();
