@@ -661,23 +661,38 @@ div#worldPanel {
 	margin-top: 24px;
 }
 
-/* What to leave behind opens inside its button, so the panel grows and scrolls with it */
+/* What to leave behind opens inside its button, as wide as the panel and in two columns */
 #dropMenu {
+	display: grid;
 	position: static;
+	grid-template-columns: 1fr 1fr;
 	width: auto;
-	margin: 12px -9px -13px;
+	margin: 12px -8px -12px;
 	padding-top: 0;
 	border-width: 1px 0 0;
+	box-shadow: none;
 }
 
 #dropMenu:before {
+	grid-column: 1 / -1;
 	margin: 0;
 	padding: 8px 10px;
+	border: none;
 }
 
 #dropMenu > div {
-	padding: 0 10px;
-	line-height: 42px;
+	padding: 11px 10px;
+	line-height: 20px;
+}
+
+.lootRow > .button:has(> #dropMenu) {
+	flex-basis: 100%;
+}
+
+/* The list scrolls before the buttons below it give way */
+#description:has(#dropMenu) {
+	flex-shrink: 20;
+	min-height: 110px;
 }
 
 /* A list to pick from has no story above it */

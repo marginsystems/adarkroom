@@ -115,7 +115,8 @@ var Space = {
 		else
 			c = 'H';
 		
-		// A phone shows a narrower piece of the same sky, so the debris is no denser there
+		// A phone shows a narrower piece of the same sky, so the debris is no denser there,
+		// and on its side it can be wider than the sky, which then grows with it
 		var x = Math.floor(Math.random() * Math.max(700, OWA_PHONE.width()));
 		if(x < OWA_PHONE.width()) {
 			Space.dropAsteroid(c, x);
