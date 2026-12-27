@@ -270,7 +270,9 @@
 				if (!walking) step();
 				stop();
 			});
-			view.addEventListener('pointercancel', stop);
+			view.addEventListener('pointercancel', function(e) {
+				if (e.pointerId === thumb) stop();
+			});
 			// The game's own click handler measures the whole map, the window has already answered
 			view.addEventListener('click', function(e) {
 				if (OWA_PHONE.isOn()) e.stopPropagation();
