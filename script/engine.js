@@ -608,11 +608,11 @@
       var stores = $('#storesContainer');
       var panelIndex = $('.location').index(module.panel);
       var diff = Math.abs(panelIndex - currentIndex);
-      slider.animate({left: -(panelIndex * 700) + 'px'}, 300 * diff);
+      slider.animate({left: -(panelIndex * OWA_PHONE.width()) + 'px'}, 300 * diff);
 
       if($SM.get('stores.wood') !== undefined) {
         // FIXME Why does this work if there's an animation queue...?
-        stores.animate({right: -(panelIndex * 700) + 'px'}, 300 * diff);
+        stores.animate({right: -(panelIndex * OWA_PHONE.width()) + 'px'}, 300 * diff);
       }
 
       if(Engine.activeModule == Room || Engine.activeModule == Path || Engine.activeModule == Fabricator) {
@@ -629,6 +629,7 @@
 
       Engine.activeModule = module;
       module.onArrival(diff);
+      OWA_PHONE.arrive(300 * diff);
       Notifications.printQueue(module);
     },
 
@@ -668,12 +669,13 @@
 
     updateSlider: function() {
       var slider = $('#locationSlider');
-      slider.width((slider.children().length * 700) + 'px');
+      slider.width((slider.children().length * OWA_PHONE.width()) + 'px');
+      OWA_PHONE.watch();
     },
 
     updateOuterSlider: function() {
       var slider = $('#outerSlider');
-      slider.width((slider.children().length * 700) + 'px');
+      slider.width((slider.children().length * OWA_PHONE.width()) + 'px');
     },
 
     getIncomeMsg: function(num, delay) {

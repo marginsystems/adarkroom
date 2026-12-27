@@ -1,0 +1,28 @@
+name: Arcade build
+
+# Packs the Open Web Arcade edition. The artifact is the finished zip, with index.html at its root.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build owa/
+        run: sh ./build-owa.sh
+      - name: The committed owa folder is this build
+        run: |
+          git add --intent-to-add owa
+          git diff --exit-code --stat -- owa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a-dark-room-arcade
+          path: owa
+          if-no-files-found: error

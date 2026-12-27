@@ -849,6 +849,9 @@ var Events = {
 			// Draw the drop menu
 			Engine.log('drop menu');
 			var dropMenu;
+			if(OWA_PHONE.isOn()) {
+				$('#dropMenu').not(btn.children()).remove();
+			}
 			if($('#dropMenu').length){
 				dropMenu = $('#dropMenu');
 				$('#dropMenu').empty();
@@ -890,9 +893,12 @@ var Events = {
 			if(needsAppend){
 				dropMenu.appendTo(btn);
 			}
-			btn.one("mouseleave", function() {
-				$('#dropMenu').remove();
-			});
+			// A thumb leaves no pointer resting on the button, there "nothing" closes the list
+			if(!OWA_PHONE.isOn()) {
+				btn.one("mouseleave", function() {
+					$('#dropMenu').remove();
+				});
+			}
 		}
 	},
 
