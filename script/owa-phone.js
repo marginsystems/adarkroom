@@ -60,6 +60,7 @@
 				this._applied = on;
 				if (on) {
 					$('<div>').attr('id', 'owaScroll').append($('#storesContainer'), $('#locationSlider')).appendTo('#main');
+					if (Engine.activeModule === Space) this.flyWithThumb();
 				} else {
 					$('#locationSlider').css('height', '').appendTo('#main');
 					$('#storesContainer').prependTo('#roomPanel');
@@ -94,7 +95,6 @@
 				this.fit();
 				this.markIncome();
 				if (module === World) this.followWanderer();
-				if (module === Space) this.flyWithThumb();
 			}
 		},
 
@@ -281,6 +281,7 @@
 		flyWithThumb: function() {
 			Space.target = null;
 			if (!this.isOn()) return;
+			Space.lastMove = null; // the time since the last flight is no way to travel
 			if (!$('#owaSteer').length) {
 				$('<div>').attr('id', 'owaSteer').text(_('hold a thumb below the @ and lead it past the debris.')).appendTo(Space.panel);
 			}

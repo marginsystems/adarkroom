@@ -732,6 +732,8 @@ div#saveNotify {
 	justify-content: space-between;
 	gap: 0;
 	height: 44px;
+	overflow: auto hidden; /* the words are longer in some languages */
+	scrollbar-width: none;
 	font-size: 13px;
 }
 
@@ -743,6 +745,12 @@ div#saveNotify {
 	margin: 0;
 	padding: 0 4px;
 	line-height: 44px;
+}
+
+@media (max-width: 359px) {
+	.menu > span, .menu .customSelect {
+		padding: 0 1px;
+	}
 }
 
 .menu .customSelectOptions {
