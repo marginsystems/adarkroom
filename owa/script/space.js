@@ -221,20 +221,19 @@ var Space = {
 			dy = dy / Math.sqrt(2);
 		}
 		
-		if(Space.target) {
-			dx = Space.target.x - x;
-			dy = Space.target.y - y;
-			var far = Math.sqrt(dx * dx + dy * dy);
-			if(far > Space.getSpeed()) {
-				dx *= Space.getSpeed() / far;
-				dy *= Space.getSpeed() / far;
-			}
-		}
-		
 		if(Space.lastMove != null) {
 			var dt = Date.now() - Space.lastMove;
 			dx *= dt / 33;
 			dy *= dt / 33;
+		}
+		
+		if(Space.target) {
+			// As fast as with keys, and never past the thumb, however long the last frame took
+			var reach = Space.getSpeed() * (Space.lastMove != null ? (Date.now() - Space.lastMove) / 33 : 1);
+			var toX = Space.target.x - x, toY = Space.target.y - y;
+			var part = Math.min(1, reach / Math.max(1, Math.sqrt(toX * toX + toY * toY)));
+			dx = toX * part;
+			dy = toY * part;
 		}
 		
 		x = x + dx;
