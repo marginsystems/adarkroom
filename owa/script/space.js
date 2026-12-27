@@ -18,6 +18,7 @@ var Space = {
 	done: false,
 	shipX: null,
 	shipY: null,
+	target: null, // where a thumb leads the ship, only on a phone
 	
 	hull: 0,
 	
@@ -62,9 +63,10 @@ var Space = {
 		Space.right = false;
 		
 		Space.ship.css({
-			top: '350px',
-			left: '350px'
+			top: OWA_PHONE.height() / 2 + 'px',
+			left: OWA_PHONE.width() / 2 + 'px'
 		});
+		OWA_PHONE.flyWithThumb();
 		Space.startAscent();
 		Space._shipTimer = setInterval(Space.moveShip, 33);
 		Space._volumeTimer = setInterval(Space.lowerVolume, 1000);
@@ -113,7 +115,37 @@ var Space = {
 		else
 			c = 'H';
 		
+		// A phone shows a narrower piece of the same sky, so the debris is no denser there
 		var x = Math.floor(Math.random() * 700);
+		if(x < OWA_PHONE.width()) {
+			Space.dropAsteroid(c, x);
+		}
+		if(!noNext) {
+			
+			// Harder
+			if(Space.altitude > 10) {
+				Space.createAsteroid(true);
+			}
+			
+			// HARDER
+			if(Space.altitude > 20) {
+				Space.createAsteroid(true);
+				Space.createAsteroid(true);
+			}
+			
+			// HAAAAAARDERRRRR!!!!1
+			if(Space.altitude > 40) {
+				Space.createAsteroid(true);
+				Space.createAsteroid(true);
+			}
+			
+			if(!Space.done) {
+				Engine.setTimeout(Space.createAsteroid, 1000 - (Space.altitude * 10), true);
+			}
+		}
+	},
+	
+	dropAsteroid: function(c, x) {
 		var a = $('<div>').addClass('asteroid').text(c).appendTo('#spacePanel').css('left', x + 'px');
 		a.data({
 			xMin: x,
@@ -121,7 +153,7 @@ var Space = {
 			height: a.height()
 		});
 		a.animate({
-			top: '740px'
+			top: OWA_PHONE.height() + 40 + 'px'
 		}, {
 			duration: Space.BASE_ASTEROID_SPEED - Math.floor(Math.random() * (Space.BASE_ASTEROID_SPEED * 0.65)),
 			easing: 'linear', 
@@ -163,29 +195,6 @@ var Space = {
 				$(this).remove();
 			}
 		});
-		if(!noNext) {
-			
-			// Harder
-			if(Space.altitude > 10) {
-				Space.createAsteroid(true);
-			}
-			
-			// HARDER
-			if(Space.altitude > 20) {
-				Space.createAsteroid(true);
-				Space.createAsteroid(true);
-			}
-			
-			// HAAAAAARDERRRRR!!!!1
-			if(Space.altitude > 40) {
-				Space.createAsteroid(true);
-				Space.createAsteroid(true);
-			}
-			
-			if(!Space.done) {
-				Engine.setTimeout(Space.createAsteroid, 1000 - (Space.altitude * 10), true);
-			}
-		}
 	},
 	
 	moveShip: function() {
@@ -212,6 +221,16 @@ var Space = {
 			dy = dy / Math.sqrt(2);
 		}
 		
+		if(Space.target) {
+			dx = Space.target.x - x;
+			dy = Space.target.y - y;
+			var far = Math.sqrt(dx * dx + dy * dy);
+			if(far > Space.getSpeed()) {
+				dx *= Space.getSpeed() / far;
+				dy *= Space.getSpeed() / far;
+			}
+		}
+		
 		if(Space.lastMove != null) {
 			var dt = Date.now() - Space.lastMove;
 			dx *= dt / 33;
@@ -222,13 +241,13 @@ var Space = {
 		y = y + dy;
 		if(x < 10) {
 			x = 10;
-		} else if(x > 690) {
-			x = 690;
+		} else if(x > OWA_PHONE.width() - 10) {
+			x = OWA_PHONE.width() - 10;
 		}
 		if(y < 10) {
 			y = 10;
-		} else if(y > 690) {
-			y = 690;
+		} else if(y > OWA_PHONE.height() - 10) {
+			y = OWA_PHONE.height() - 10;
 		}
 		
 		Space.shipX = x;
@@ -404,8 +423,8 @@ var Space = {
 
 		$('#hullRemaining', Space.panel).animate({opacity: 0}, 500, 'linear');
 		Space.ship.animate({
-			top: '350px',
-			left: '240px'
+			top: OWA_PHONE.height() / 2 + 'px',
+			left: OWA_PHONE.isOn() ? OWA_PHONE.width() / 2 + 'px' : '240px'
 		}, 3000, 'linear', function() {
 			Engine.setTimeout(function() {
 				Space.ship.animate({

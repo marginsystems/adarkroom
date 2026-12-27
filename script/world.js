@@ -913,6 +913,7 @@ var World = {
       mapString += '<br/>';
     }
     map.html(mapString);
+    OWA_PHONE.followWanderer();
   },
 
   die: function() {
@@ -932,6 +933,7 @@ var World = {
         $('#locationSlider').css('left', '0px');
         $('#storesContainer').css({'top': '0px', 'right': '0px'});
         Engine.activeModule = Room;
+        OWA_PHONE.arrive(0);
         $('div.headerButton').removeClass('selected');
         Room.tab.addClass('selected');
         Engine.setTimeout(function(){

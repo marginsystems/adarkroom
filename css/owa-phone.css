@@ -1,0 +1,815 @@
+/* Open Web Arcade: the phone layout of A Dark Room.
+   The link tag in index.html loads this file under one media query (narrow, or touch on a low screen)
+   and script/owa-phone.js asks the same query, so a computer never sees any of it. */
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	-webkit-tap-highlight-color: transparent;
+}
+
+body, body * {
+	touch-action: manipulation;
+}
+
+/* Page: messages, places, then one list that scrolls, and the menu at the bottom */
+
+#owaStage {
+	display: block;
+	height: calc(100% - 44px);
+	pointer-events: none;
+}
+
+div#wrapper {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	transform: none !important;
+}
+
+div#content {
+	flex: 1 1 0;
+	min-height: 0;
+	height: auto;
+	pointer-events: auto;
+}
+
+div#notifications {
+	order: -1;
+	flex: none;
+	position: relative;
+	top: 0;
+	width: auto;
+	height: 72px;
+	margin: 44px 16px 4px; /* the arcade's own button sits in the top left corner, the score beside it */
+	-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+}
+
+div#notifications div.notification {
+	margin-bottom: 6px;
+}
+
+div#outerSlider {
+	top: 0;
+	height: 100%;
+}
+
+div#outerSlider > div {
+	width: 100vw;
+	height: 100%;
+}
+
+div#main {
+	display: flex;
+	flex-direction: column;
+}
+
+div#header {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	height: auto;
+	margin: 0 6px;
+	padding: 0;
+	overflow: hidden;
+}
+
+#header div.headerButton {
+	position: relative;
+	left: -1px; /* the line before the first place of a row stays outside */
+	float: none;
+	margin: 0;
+	padding: 0 10px;
+	border-left: none;
+	line-height: 40px;
+}
+
+#header div.headerButton + div.headerButton:before {
+	content: '';
+	position: absolute;
+	top: 12px;
+	left: 0;
+	height: 17px;
+	border-left: 1px solid;
+}
+
+#owaScroll {
+	flex: 1 1 0;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+div#locationSlider {
+	position: relative;
+	overflow: hidden;
+	transition: height 0.3s ease;
+}
+
+#locationSlider > div.location {
+	box-sizing: border-box;
+	width: 100vw;
+	padding: 14px 16px 24px;
+}
+
+div.button:hover,
+div.headerButton:not(.selected):hover,
+.menu span:hover {
+	text-decoration: none;
+}
+
+/* Buttons say what they cost, there is no pointer to rest on them */
+
+div.button {
+	box-sizing: border-box;
+	width: auto !important;
+	min-height: 44px;
+	margin: 0;
+	padding: 12px 8px;
+}
+
+div.button > div.tooltip {
+	display: block !important;
+	position: static;
+	width: auto;
+	padding: 1px 0 0;
+	border: none;
+	box-shadow: none;
+	background: none;
+	color: #666;
+	font-size: 13px;
+	line-height: 16px;
+}
+
+div.button.free > div.tooltip {
+	display: none !important;
+}
+
+div.button.disabled > div.tooltip {
+	color: inherit;
+}
+
+div.button > .tooltip > div,
+.workerRow > .tooltip div,
+.outfitRow > .tooltip > div {
+	display: inline;
+	float: none;
+	clear: none;
+}
+
+.button > .tooltip > .row_key:after,
+.workerRow > .tooltip .row_key:after,
+.outfitRow > .tooltip > .row_key:after {
+	content: '\00a0';
+}
+
+.button > .tooltip > .row_key:before,
+.workerRow > .tooltip .row_key:before,
+.outfitRow > .tooltip > .row_key:before {
+	content: '\200b';
+}
+
+.outfitRow > .tooltip > .row_key:empty {
+	display: none;
+}
+
+.button > .tooltip > .row_key:not(:first-child),
+.workerRow > .tooltip > .storeRow:not(:first-child),
+.outfitRow > .tooltip > .row_key:not(:first-child) {
+	margin-left: 9px;
+}
+
+.outfitRow > .tooltip > .row_key:empty + .row_key {
+	margin-left: 0;
+}
+
+div#buildBtns, div#craftBtns, div#buyBtns, div#fabricateButtons {
+	display: grid;
+	position: static;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 8px;
+	margin-top: 16px;
+}
+
+div#buildBtns:before, div#craftBtns:before, div#buyBtns:before, div#fabricateButtons:before {
+	position: static;
+	grid-column: 1 / -1;
+}
+
+/* Stores */
+
+div#storesContainer {
+	position: static;
+	padding: 0 16px;
+}
+
+div#stores, div#weapons, div#village {
+	box-sizing: border-box;
+	width: auto;
+	margin-top: 14px;
+	padding: 9px 10px 7px;
+	font-size: 15px;
+}
+
+div#stores {
+	min-height: 40px;
+}
+
+div#weapons {
+	margin-top: 20px;
+}
+
+#resources, #special, div#weapons, div#village {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+	gap: 1px 16px;
+}
+
+#stores > div > .storeRow, #weapons > .storeRow, #village > .storeRow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px;
+	min-height: 20px;
+}
+
+#stores .storeRow > .tooltip,
+.storeRow > .clear {
+	display: none !important;
+}
+
+#stores.owaIncome {
+	cursor: pointer;
+}
+
+#stores.owaIncome:after {
+	content: attr(data-income);
+	position: absolute;
+	top: -13px;
+	right: 8px;
+	background: white;
+	text-decoration: underline;
+}
+
+body.owa-dark #stores.owaIncome:after {
+	background: #272823;
+}
+
+/* The village and its workers */
+
+#locationSlider > div#outsidePanel {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#gatherButton, #trapsButton {
+	flex: 1 1 0;
+}
+
+div#workers {
+	position: static;
+	order: 1;
+	flex: 0 0 100%;
+	width: auto;
+	margin-top: 4px;
+}
+
+div#village {
+	position: relative;
+	order: 2;
+	flex: 0 0 100%;
+}
+
+.workerRow, div.outfitRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-height: 24px;
+	margin: 0;
+	padding: 5px 0;
+}
+
+.workerRow > .row_key, .outfitRow > .row_key {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.workerRow > .row_val, div.outfitRow > .row_val {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	padding: 0;
+}
+
+.workerRow > .row_val > span, .outfitRow > .row_val > span {
+	order: 3;
+	min-width: 38px;
+	text-align: center;
+}
+
+.workerRow > .clear, .outfitRow > .clear {
+	display: none;
+}
+
+.workerRow > div.tooltip, .outfitRow > div.tooltip {
+	display: block !important;
+	position: static;
+	flex: 0 0 100%;
+	width: auto;
+	padding: 1px 0 0;
+	border: none;
+	box-shadow: none;
+	background: none;
+	color: #666;
+	font-size: 13px;
+	line-height: 17px;
+}
+
+.row_val > .upBtn, .row_val > .dnBtn, .row_val > .upManyBtn, .row_val > .dnManyBtn {
+	display: flex;
+	position: static;
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.row_val > .dnManyBtn { order: 1; }
+.row_val > .dnBtn { order: 2; }
+.row_val > .upBtn { order: 4; }
+.row_val > .upManyBtn { order: 5; }
+
+.row_val > div:not(.tooltip):before {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	border: none;
+	font-size: 15px;
+}
+
+.row_val > div:after {
+	display: none;
+}
+
+.row_val > .dnManyBtn:before { content: '\2212 10'; }
+.row_val > .dnBtn:before { content: '\2212 1'; }
+.row_val > .upBtn:before { content: '+1'; }
+.row_val > .upManyBtn:before { content: '+10'; }
+
+.row_val > .upBtn.disabled, .row_val > .dnBtn.disabled,
+.row_val > .upManyBtn.disabled, .row_val > .dnManyBtn.disabled {
+	border-color: #b2b2b2;
+	color: #b2b2b2;
+}
+
+/* The dusty path */
+
+#pathScroller {
+	display: flex;
+	flex-direction: column;
+	top: 0;
+	width: auto;
+	max-height: none;
+	padding: 0;
+	overflow: visible;
+}
+
+#embarkButton {
+	order: -1;
+	margin-bottom: 24px;
+}
+
+#outfitting {
+	box-sizing: border-box;
+	width: auto;
+	margin-bottom: 0;
+	padding: 9px 10px 5px;
+}
+
+#locationSlider > div#pathPanel, #locationSlider > div#fabricatorPanel {
+	display: flex;
+	flex-direction: column;
+}
+
+div#perks, div#blueprints {
+	position: relative;
+	right: auto;
+	order: 2;
+	box-sizing: border-box;
+	width: auto;
+	margin-top: 26px;
+	padding: 9px 10px 5px;
+}
+
+div.perkRow, div.blueprintRow {
+	padding: 3px 0;
+}
+
+.perkRow > div.tooltip {
+	display: block !important;
+	position: static;
+	width: auto;
+	padding: 0;
+	border: none;
+	box-shadow: none;
+	background: none;
+	color: #666;
+	font-size: 13px;
+}
+
+/* The starship */
+
+#locationSlider > div#shipPanel {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+div#hullRow, div#engineRow {
+	width: auto;
+	margin: 0 0 8px;
+}
+
+#hullRow > .row_val, #engineRow > .row_val {
+	float: left;
+	margin-left: 8px;
+}
+
+#liftoffButton {
+	grid-column: 1 / -1;
+}
+
+/* The map is larger than the screen: a window follows the wanderer */
+
+div#worldPanel {
+	box-sizing: border-box;
+	padding: 0 16px 6px;
+}
+
+#worldOuter {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+}
+
+#bagspace-world {
+	flex: none;
+	box-sizing: border-box;
+	width: auto !important;
+	height: auto;
+	min-height: 48px;
+	margin: 10px 0 8px;
+	overflow: visible;
+}
+
+#bagspace-world > div {
+	padding: 13px 8px 1px;
+}
+
+#healthCounter {
+	left: 88px;
+}
+
+#owaMapView {
+	position: relative;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow: hidden;
+	border: 1px solid;
+	touch-action: none;
+}
+
+#owaMapView > #map {
+	position: absolute;
+	top: 0;
+	left: 0;
+	white-space: nowrap;
+}
+
+#map div.tooltip {
+	display: none !important;
+}
+
+#owaMapHint {
+	flex: none;
+	min-height: 34px;
+	padding-top: 6px;
+	color: #666;
+	font-size: 13px;
+	line-height: 17px;
+}
+
+/* Space */
+
+#spacePanel {
+	top: -100%;
+	touch-action: none;
+}
+
+#hullRemaining {
+	left: 16px;
+	width: auto;
+}
+
+#hullRemaining > .row_val {
+	margin-left: 6px;
+}
+
+#owaSteer {
+	position: absolute;
+	right: 0;
+	bottom: 18px;
+	left: 0;
+	text-align: center;
+}
+
+.centerCont, .outroContainer {
+	position: fixed;
+	z-index: 0;
+	inset: 0 0 44px;
+	box-sizing: border-box;
+	width: auto;
+	padding: 18vh 24px 24px;
+	overflow-y: auto;
+	pointer-events: auto;
+}
+
+.outroContainer {
+	padding-top: 8vh;
+}
+
+.outro {
+	margin-bottom: 26px;
+	font-size: 18px;
+}
+
+.endGame {
+	font-size: 26px;
+	line-height: 36px;
+}
+
+.endGameOption {
+	display: inline-block;
+	padding: 0 24px;
+	line-height: 48px;
+}
+
+/* Events, fights and loot */
+
+.eventPanel {
+	display: flex;
+	position: fixed;
+	top: clamp(44px, 18vh, 126px);
+	right: 16px;
+	left: 16px;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: auto !important;
+	max-width: 520px;
+	max-height: calc(100% - 44px - clamp(44px, 18vh, 126px) - 12px);
+	margin: 0 auto;
+	padding: 20px 14px 14px;
+	pointer-events: auto;
+}
+
+.eventPanel:before {
+	position: fixed;
+	inset: 0;
+	width: auto;
+	height: auto;
+}
+
+.eventPanel:after {
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+}
+
+.eventTitle {
+	top: -10px;
+}
+
+#description {
+	flex: 0 1 auto;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+#description > div {
+	padding-bottom: 14px;
+}
+
+#description textarea {
+	box-sizing: border-box;
+	height: 180px;
+	font-size: 16px;
+}
+
+#buttons {
+	flex: 0 1 auto;
+	min-height: 44px;
+	overflow-y: auto;
+}
+
+#exitButtons, #attackButtons, #healButtons, .lootRow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#attackButtons + #healButtons, #exitButtons + #healButtons, #buttons > .button {
+	margin: 8px 0 0;
+}
+
+#buttons .clear, .lootRow > .clear {
+	display: none;
+}
+
+.eventPanel .button {
+	float: none;
+	flex: 1 1 130px;
+	margin-right: 0;
+}
+
+.lootRow {
+	align-items: flex-start;
+	margin-bottom: 8px;
+}
+
+.lootRow > .lootTakeAll {
+	flex: 0 0 96px;
+}
+
+#lootButtons {
+	margin-top: 24px;
+}
+
+/* What to leave behind opens inside its button, so the panel grows and scrolls with it */
+#dropMenu {
+	position: static;
+	width: auto;
+	margin: 12px -9px -13px;
+	padding-top: 0;
+	border-width: 1px 0 0;
+}
+
+#dropMenu:before {
+	margin: 0;
+	padding: 8px 10px;
+}
+
+#dropMenu > div {
+	padding: 0 10px;
+	line-height: 42px;
+}
+
+/* A list to pick from has no story above it */
+.owaList #description {
+	min-height: 0;
+}
+
+.owaList .button {
+	flex-basis: 96px;
+}
+
+.owaLines #description > div {
+	padding-bottom: 8px;
+}
+
+/* Score, "saved." and the menu */
+
+#owaHud {
+	top: 12px;
+	right: 16px;
+	bottom: auto;
+	left: auto;
+	font-size: 14px;
+}
+
+div#saveNotify {
+	top: 12px;
+	right: 128px;
+}
+
+.menu {
+	display: flex;
+	right: 5px;
+	bottom: 0;
+	left: 5px;
+	flex-flow: row-reverse nowrap;
+	justify-content: space-between;
+	gap: 0;
+	height: 44px;
+	font-size: 13px;
+}
+
+.menu > span, .menu .customSelect {
+	float: none;
+	flex: none;
+	width: auto;
+	height: 44px;
+	margin: 0;
+	padding: 0 4px;
+	line-height: 44px;
+}
+
+.menu .customSelectOptions {
+	width: auto;
+	margin: 0;
+	pointer-events: none;
+}
+
+.customSelectOptions > ul, .customSelectOptions > ul:hover {
+	position: static;
+	width: auto;
+	max-height: 44px;
+}
+
+.customSelectOptions > ul > li {
+	height: 44px;
+	padding: 0;
+}
+
+.customSelectOptions > ul > li:not(:first-child) {
+	display: none; /* the list opens as an event, see owa-phone.js */
+}
+
+/* Second line of a button, a row or a hint in the dark */
+
+body.owa-dark div.button:not(.disabled) > div.tooltip,
+body.owa-dark .workerRow > div.tooltip,
+body.owa-dark .outfitRow > div.tooltip,
+body.owa-dark .perkRow > div.tooltip,
+body.owa-dark #owaMapHint {
+	color: #aaa;
+}
+
+body.owa-dark .row_val > .disabled {
+	border-color: #555;
+	color: #888;
+}
+
+/* A phone on its side, or the game in a small box */
+
+@media (max-height: 460px) {
+	div#notifications {
+		height: 38px;
+		margin: 6px 112px 0 104px;
+	}
+
+	div#header {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		overflow-y: hidden;
+		white-space: nowrap;
+		scrollbar-width: none;
+	}
+
+	div#header::-webkit-scrollbar {
+		display: none;
+	}
+
+	#header div.headerButton {
+		flex: none;
+		padding: 0 8px;
+		font-size: 16px;
+	}
+
+	#owaHud {
+		top: 6px;
+	}
+
+	div#saveNotify {
+		top: 24px;
+		right: 16px;
+	}
+
+	#owaMapHint {
+		min-height: 0;
+	}
+
+	.centerCont {
+		padding-top: 12px;
+	}
+
+	#description {
+		min-height: 60px;
+	}
+}

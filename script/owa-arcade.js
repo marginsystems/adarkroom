@@ -38,9 +38,11 @@
 			this._updateAmbient();
 			this._syncDarkClass();
 			this._fitViewport();
+			OWA_PHONE.init();
 
 			$(window).on('resize orientationchange', function() {
 				OWA_ARCADE._fitViewport();
+				OWA_PHONE.apply();
 			});
 
 			// Track real player interactions so restored saves are never auto-posted on load
@@ -80,6 +82,10 @@
 		_fitViewport: function() {
 			var wrapper = document.getElementById('wrapper');
 			if (!wrapper) return;
+			if (OWA_PHONE.isOn()) {
+				wrapper.style.transform = 'none';
+				return;
+			}
 			var vw = window.innerWidth || 920;
 			var vh = window.innerHeight || 720;
 			var availW = Math.max(300, vw - 20);
@@ -286,7 +292,9 @@
 						text: [
 							_('a minimalist text adventure by michael townsend and doublespeak games.'),
 							_('released under the mozilla public license 2.0.'),
-							_('keys: space or enter acts · 1–9 picks choices · ← → switches places · l toggles lights · m toggles sound.')
+							OWA_PHONE.isOn() ?
+								_('on the map, touch beside the @ to walk and hold to keep walking. in space, the ship follows your thumb.') :
+								_('keys: space or enter acts · 1–9 picks choices · ← → switches places · l toggles lights · m toggles sound.')
 						],
 						buttons: {
 							'close': {
