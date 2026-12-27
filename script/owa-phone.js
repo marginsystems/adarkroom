@@ -94,6 +94,7 @@
 				this.fit();
 				this.markIncome();
 				if (module === World) this.followWanderer();
+				if (module === Space) this.flyWithThumb();
 			}
 		},
 
